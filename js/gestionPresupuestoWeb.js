@@ -167,7 +167,9 @@ function BorrarEtiquetasHandle(){
     }
 }
 
-
+function nuevoGastoWebFormulario(){
+    
+}
 
 
 export{

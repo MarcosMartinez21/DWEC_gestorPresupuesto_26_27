@@ -167,8 +167,16 @@ function BorrarEtiquetasHandle(){
     }
 }
 
-function nuevoGastoWebFormulario(){
-    
+function nuevoGastoWebFormulario(gasto){
+    let plantillaFormulario = document.getElementById("formulario-template")
+    let clone = plantillaFormulario.content.cloneNode(true);
+
+    let formulario = clone.querySelector("form")
+
+    formulario.addEventListener("click", function(evento){
+        evento.preventDefault()
+        let gastoNuevo = new gp.CrearGasto(gasto.descripcion, gasto.valor, gasto.fecha, gasto.etiquetas)
+    })
 }
 
 

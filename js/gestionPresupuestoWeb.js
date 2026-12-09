@@ -167,16 +167,48 @@ function BorrarEtiquetasHandle(){
     }
 }
 
-function nuevoGastoWebFormulario(gasto){
+function nuevoGastoWebFormulario(){
     let plantillaFormulario = document.getElementById("formulario-template")
     let clone = plantillaFormulario.content.cloneNode(true);
 
     let formulario = clone.querySelector("form")
 
-    formulario.addEventListener("click", function(evento){
+    botonAnyadirGasto.disabled = true;
+    let botonAnyadirGasto = document.getElementById("anyadirgasto-formulario")
+
+    formulario.addEventListener("submit", function(evento){
         evento.preventDefault()
-        let gastoNuevo = new gp.CrearGasto(gasto.descripcion, gasto.valor, gasto.fecha, gasto.etiquetas)
+        let formActual = evento.currentTarget
+
+        let descripcion = formActual.elements.descripcion.value
+        let valor = Number(formActual.elements.valor.value)
+        let fecha = formActual.elements.fecha.value
+        let etiquetas = formActual.elements.etiquetas.value
+
+        let gastoNuevo = new gp.CrearGasto(descripcion, valor, fecha, etiquetas)
+        gp.anyadirGasto(gastoNuevo)
+        repintar()
+
+        botonAnyadirGasto.disabled = false
     })
+
+    function CancelarHandle(){
+        this.handleEvent = function(evento){
+            this.formulario.remove()
+            this.botonAnyadirGasto.disabled = false
+        }
+    }
+    
+    let botonCancelar = document.querySelector(".cancelar")
+
+    let objetoCancelar = new CancelarHandle()
+    objetoCancelar.formulario = formulario
+    objetoCancelar.botonAnyadirGasto = botonAnyadirGasto
+
+    botonCancelar.addEventListener("click", objetoCancelar)
+    
+    botonAnyadirGasto.disabled = true
+    document.getElementById("controlesprincipales").append(clone)
 }
 
 
@@ -189,5 +221,6 @@ export{
     nuevoGastoWeb,
     EditarHandle,
     BorrarHandle,
-    BorrarEtiquetasHandle
+    BorrarEtiquetasHandle,
+    nuevoGastoWebFormulario
 }

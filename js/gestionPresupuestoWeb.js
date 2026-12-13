@@ -173,8 +173,8 @@ function nuevoGastoWebFormulario(){
 
     let formulario = clone.querySelector("form")
 
-    botonAnyadirGasto.disabled = true;
     let botonAnyadirGasto = document.getElementById("anyadirgasto-formulario")
+    botonAnyadirGasto.disabled = true;
 
     formulario.addEventListener("submit", function(evento){
         evento.preventDefault()
@@ -192,25 +192,24 @@ function nuevoGastoWebFormulario(){
         botonAnyadirGasto.disabled = false
     })
 
-    function CancelarHandle(){
-        this.handleEvent = function(evento){
-            this.formulario.remove()
-            this.botonAnyadirGasto.disabled = false
-        }
-    }
-    
-    let botonCancelar = document.querySelector(".cancelar")
-
+    let botonCancelar = formulario.querySelector("button.cancelar")
     let objetoCancelar = new CancelarHandle()
     objetoCancelar.formulario = formulario
     objetoCancelar.botonAnyadirGasto = botonAnyadirGasto
-
     botonCancelar.addEventListener("click", objetoCancelar)
-    
-    botonAnyadirGasto.disabled = true
+
     document.getElementById("controlesprincipales").append(clone)
 }
 
+function CancelarHandle(){
+    this.handleEvent = function(evento){
+        this.formulario.remove()
+        this.botonAnyadirGasto.disabled = false
+    }
+}
+
+let botonGastoWeb = document.getElementById("anyadirgasto-formulario")
+botonGastoWeb.addEventListener("click", nuevoGastoWebFormulario)
 
 export{
     mostrarDatoEnId,

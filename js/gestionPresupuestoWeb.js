@@ -62,6 +62,16 @@ function mostrarGastoWeb(idElemento, gasto){
 
     nodoPadre.append(nodoHijo6)
 
+    const nodoHijo7 = document.createElement("button")
+    nodoHijo7.className = "gasto-editar-formulario"
+    nodoHijo7.textContent = "Editar (formulario)"
+
+    let editarForm = new EditarHandleFormulario()
+    editarForm.gasto = gasto
+    nodoHijo7.addEventListener("click", editarForm)
+
+    nodoPadre.append(nodoHijo7)
+
     const contenedor = document.getElementById(idElemento)
     if(contenedor){
         contenedor.append(nodoPadre)
@@ -183,7 +193,7 @@ function nuevoGastoWebFormulario(){
         let descripcion = formActual.elements.descripcion.value
         let valor = Number(formActual.elements.valor.value)
         let fecha = formActual.elements.fecha.value
-        let etiquetas = formActual.elements.etiquetas.value
+        let etiquetas = formActual.elements.etiquetas.value.split(',')
 
         let gastoNuevo = new gp.CrearGasto(descripcion, valor, fecha, etiquetas)
         gp.anyadirGasto(gastoNuevo)
@@ -211,6 +221,50 @@ function CancelarHandle(){
 let botonGastoWeb = document.getElementById("anyadirgasto-formulario")
 botonGastoWeb.addEventListener("click", nuevoGastoWebFormulario)
 
+function EditarHandleFormulario(){
+    this.handleEvent = function(evento){
+        let plantillaFormulario = document.getElementById("formulario-template")
+        let clone = plantillaFormulario.content.cloneNode(true);
+
+        let formulario = clone.querySelector("form")
+        
+        let form = evento.currentTarget
+
+        form.elements.descripcion.value = this.descripcion
+        form.elements.valor.value = this.valor
+        form.elements.fecha.value = this.fecha
+        form.elements.etiquetas.value = this.etiquetas
+
+        let botonGastoEditarForm = document.querySelector("button.gasto-editar-formulario")
+        botonGastoEditarForm.disabled = true;
+
+        formulario.addEventListener("submit", function(evento){
+            evento.preventDefault()
+            let formActual = evento.currentTarget
+
+            let descripcion = formActual.elements.descripcion.value
+            let valor = Number(formActual.elements.valor.value)
+            let fecha = formActual.elements.fecha.value
+            let etiquetas = formActual.elements.etiquetas.value.split(",")
+
+            this.gasto.actualizarDescripcion(descripcion)
+            this.gasto.actualizarValor(valor)
+            this.gasto.actualizarFecha(fecha)
+            this.gasto.anyadirEtiquetas(...etiquetas)
+
+            botonGastoEditarForm.disabled = false;
+
+            repintar()
+        })
+
+        let botonCancelar = formulario.querySelector("button.cancelar")
+        let objetoCancelar = new CancelarHandle()
+        objetoCancelar.formulario = formulario
+        objetoCancelar.botonAnyadirGasto = botonAnyadirGasto
+        botonCancelar.addEventListener("click", objetoCancelar)
+    }
+}
+
 export{
     mostrarDatoEnId,
     mostrarGastoWeb,
@@ -221,5 +275,6 @@ export{
     EditarHandle,
     BorrarHandle,
     BorrarEtiquetasHandle,
-    nuevoGastoWebFormulario
+    nuevoGastoWebFormulario,
+    EditarHandleFormulario
 }

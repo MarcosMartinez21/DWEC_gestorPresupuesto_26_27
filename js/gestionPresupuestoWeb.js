@@ -234,14 +234,14 @@ function EditarHandleFormulario(){
         
         formulario.elements.descripcion.value = this.gasto.descripcion
         formulario.elements.valor.value = this.gasto.valor
-        formulario.elements.fecha.value = this.gasto.fecha
+        formulario.elements.fecha.value = this.gasto.obtenerPeriodoAgrupacion("dia")
         formulario.elements.etiquetas.value = this.gasto.etiquetas
 
         let botonGastoEditarForm = evento.currentTarget
         botonGastoEditarForm.disabled = true;
         botonGastoEditarForm.parentElement.append(formulario)
 
-        let objetoSubmit = new EnviarEditarHandle
+        let objetoSubmit = new EnviarEditarHandle()
         objetoSubmit.gasto = this.gasto
         formulario.addEventListener("submit", objetoSubmit)
 
@@ -266,6 +266,7 @@ function EnviarEditarHandle(){
         this.gasto.actualizarDescripcion(descripcion)
         this.gasto.actualizarValor(valor)
         this.gasto.actualizarFecha(fecha)
+        this.gasto.borrarEtiquetas(...this.gasto.etiquetas)
         this.gasto.anyadirEtiquetas(...etiquetas)
 
         repintar()
